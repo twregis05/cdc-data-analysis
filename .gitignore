@@ -29,3 +29,5 @@ data/*.csv
 data/*.zip
 # Saved models
 model/artifacts/
+# Split halves (large, regenerate with cleaning/split_columns.py)
+data/clean/part*.csv

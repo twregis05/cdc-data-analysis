@@ -1,8 +1,11 @@
 PY ?= .venv/bin/python
 
-.PHONY: all base-clean export serve
+.PHONY: all split base-clean export serve
 
 all: base-clean export  # TODO: add steps as they exist
+
+split:
+	$(PY) cleaning/split_columns.py
 
 base-clean:
 	$(PY) -m jupyter nbconvert --to notebook --execute --inplace cleaning/base_clean.ipynb

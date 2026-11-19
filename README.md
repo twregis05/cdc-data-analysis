@@ -30,6 +30,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 **R:** install R, open it in the project root, then run `source("setup_r.R")` (first time only).
 On another machine: `renv::restore()`.
 
+## Column-split cleaning (current phase)
+Each person cleans half of the columns, then we join them.
+1. Run `make split` (or `python cleaning/split_columns.py`) once per machine. It writes `data/clean/part1.csv` (Trenton: `_STATE` to `CRGVLNG2`) and `data/clean/part2.csv` (wife: `LASTSMK2` onward). Both are git-ignored.
+2. Clean only your own columns. Do not edit or drop `row_id`, `_STATE` or `SEQNO`, and do not drop or re-sort rows (add a flag column instead).
+3. Join the halves on `row_id` at the end. Keep Trenton's `_STATE` and drop the duplicate copy.
+4. Read `SEQNO` as text (`dtype={"SEQNO": str}` in pandas, `col_character()` in R).
+
 ## Workflow
 1. Raw data goes in `data/raw/`, never edited.
 2. `cleaning/base_clean.ipynb` writes `data/clean/base.csv` (only fixes valid for every question); decisions go in `cleaning/cleaning_log.md`.
@@ -43,7 +50,7 @@ Main charts are built by hand in Tableau Public from the cleaned CSVs.
 **Rule:** `data/raw/` and `base.csv` change only through the base clean notebook (and the raw data never at all).
 
 ## Make targets
-`make base-clean`, `make export`, `make serve` (http://localhost:8000), `make all`.
+`make split`, `make base-clean`, `make export`, `make serve` (http://localhost:8000), `make all`.
 
 ## Git conventions
 - One branch per person; small commits; review each other's changes before merging to `main`.
