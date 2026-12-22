@@ -7,3 +7,4 @@ scikit-learn
 jupyter
 pyreadstat  # reads SAS .xpt files (needed for the existing LLCP2025.xpt); remove if unused
 nbstripout
+beautifulsoup4  # parses the codebook HTML in cleaning/load_llcp.py
