@@ -90,7 +90,7 @@ NEW_COLS = {
     "Have Personal Health Care Provider?" : "Health Care Provider",
     "Length of time since last routine checkup" : "Time Since Last Routine Checkup",
     "When was your last blood test for high blood sugar?" : "Last Test for High Blood Sugar",
-    "Ever been told by a doctor or other health professional that you have pre-diabetes or borderline diabetes?" : "Prediabetes or Borderline Diabetees",
+    "Ever been told by a doctor or other health professional that you have pre-diabetes or borderline diabetes?" : "Prediabetes or Borderline Diabetes",
 }
 
 
