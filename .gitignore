@@ -32,3 +32,6 @@ data/*.zip
 model/artifacts/
 # Split halves (large, regenerate with cleaning/split_columns.py)
 data/clean/part*.csv
+docs/diabetes_plan.md
+CLAUDE.local.md
+models/

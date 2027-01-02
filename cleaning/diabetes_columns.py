@@ -379,7 +379,7 @@ FORMATTERS = {
     "Health Care Provider": format_provider,
     "Time Since Last Routine Checkup": format_checkup,
     "Last Test for High Blood Sugar": format_sugar_test,
-    "Prediabetes or Borderline Diabetees": format_prediabetes,
+    "Prediabetes or Borderline Diabetes": format_prediabetes,
     # survey_design
     "Final weight: Land-line and cell-phone data": keep_as_is,
     "Sample Design Stratification Variable": keep_as_is,
